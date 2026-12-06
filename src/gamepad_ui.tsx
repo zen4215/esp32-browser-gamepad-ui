@@ -7,10 +7,6 @@ export function GamepadUi() {
 
     const intervalTimerRef = useRef<NodeJS.Timeout | null>(null);
 
-
-    // datas
-    // i8 rs_x, i8 rs_y, i8 ls_x, i8 ls_y, b2 dpad, b4 buttons(a, b, x, y) = 5 byte
-
     const state_binary = useRef(new Int8Array([0, 0, 0, 0, 0]).buffer);
     const state_view = useRef(new Int8Array(state_binary.current));
 
@@ -31,8 +27,6 @@ export function GamepadUi() {
 
                     state_view.current[0] = 128 * size * Math.cos(theta) * 1;
                     state_view.current[1] = 128 * size * Math.sin(theta) * -1;
-
-                    // console.log(state_view.current);
                 },
             },
             {
@@ -50,8 +44,6 @@ export function GamepadUi() {
 
                     state_view.current[2] = 128 * size * Math.cos(theta) * 1;
                     state_view.current[3] = 128 * size * Math.sin(theta) * -1;
-
-                    // console.log(state_view.current);
                 },
             },
             {
@@ -84,10 +76,7 @@ export function GamepadUi() {
                 onInput() {
                     const current = state_view.current[4] ? state_view.current[4] : 0;
 
-                    // state_view.current[4] = (current & (0xf0 | 0b1101)) | (this.value << 1);
                     state_view.current[4] = (current & 0b10111111) | (this.value << (2 + 4));
-
-                    // console.log(state_binary.current);
                 },
             },
             {
@@ -104,8 +93,6 @@ export function GamepadUi() {
                     const current = state_view.current[4] ? state_view.current[4] : 0;
 
                     state_view.current[4] = (current & 0b11101111) | (this.value << (0 + 4));
-
-                    // console.log(state_binary.current);
                 },
             },
             {
@@ -121,10 +108,7 @@ export function GamepadUi() {
                 onInput() {
                     const current = state_view.current[4] ? state_view.current[4] : 0;
 
-                    // state_view.current[4] = (current & (0xf0 | 0b1011)) | (this.value << 2);
                     state_view.current[4] = (current & 0b11011111) | (this.value << (1 + 4));
-
-                    // console.log(state_binary.current);
                 },
             },
             {
@@ -140,10 +124,7 @@ export function GamepadUi() {
                 onInput() {
                     const current = state_view.current[4] ? state_view.current[4] : 0;
 
-                    // state_view.current[4] = (current & (0xf0 | 0b1110)) | (this.value << 0);
                     state_view.current[4] = (current & 0b01111111) | (this.value << (3 + 4));
-
-                    // console.log(state_binary.current);
                 },
             },
         ]);
