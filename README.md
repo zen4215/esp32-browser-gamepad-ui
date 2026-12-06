@@ -1,5 +1,7 @@
 # esp32-browser-gamepad-ui
 
+[GitHub Pages](https://zen4215.github.io/esp32-browser-gamepad-ui)
+
 ESP32にスマートフォンのブラウザからゲームパッドっぽいUIで操作を与えます。
 
 - Bluetooth Classic PS4 Controllerの置き換え。(Bluetooth Classicに対応しているESP32無印だけでなく、S3やC3でも利用可能です)
