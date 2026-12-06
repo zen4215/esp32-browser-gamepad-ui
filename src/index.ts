@@ -2,9 +2,6 @@ import { serve } from "bun";
 import index from "./index.html";
 
 const server = serve({
-  // for debug from mobile
-  hostname: "0.0.0.0",
-
   routes: {
     // Serve index.html for all unmatched routes.
     "/*": index,
