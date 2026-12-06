@@ -22,7 +22,7 @@ This software uses OSS. I gratefully acknowledge the contributions of their resp
 
 - [Bun](https://bun.com/)
 - [React](https://ja.react.dev/)
-- [TailwindCss](https://tailwindcss.com/)
+- [TailwindCSS](https://tailwindcss.com/)
 - [shadcn/ui](https://www.shadcn.net/)
 - [@rbuljan/gamepad](https://www.npmjs.com/package/@rbuljan/gamepad)
 - [Altara](https://www.usealtara.dev/)
